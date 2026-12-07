@@ -19,9 +19,8 @@ const QUIT: &str = "quit";
 
 pub fn create(app: &AppHandle) -> tauri::Result<()> {
     TrayIconBuilder::with_id(TRAY_ID)
-        .icon(Image::from_bytes(include_bytes!("../icons/tray.png"))?)
         // A template image is recolored by macOS to suit a light or dark menu bar.
-        .icon_as_template(true)
+        .icon_templated(Image::from_bytes(include_bytes!("../icons/tray.png"))?)
         .menu(&build_menu(app)?)
         .on_menu_event(on_menu_event)
         .build(app)?;
